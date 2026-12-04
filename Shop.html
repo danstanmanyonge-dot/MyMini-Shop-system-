@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="sw" data-lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duka Langu Bilingual POS System</title>
+  <link rel="icon" type="image/svg+xml" href="duka-langu-icon-lime.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <div class="duka-logo-holder">
+      <div class="duka-logo" aria-hidden="true"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="30 20 320 320" aria-hidden="true" focusable="false">
+  <rect x="40" y="30" width="300" height="300" rx="60" fill="#1F3D36"/>
+  <g transform="translate(190 180) scale(1.1) translate(-190 -168)">
+    <rect x="70" y="66" width="240" height="14" rx="4" fill="#B6FF00"/>
+    <rect x="80" y="80" width="44" height="50" fill="#E8743B"/>
+    <rect x="124" y="80" width="44" height="50" fill="#F6E7C8"/>
+    <rect x="168" y="80" width="44" height="50" fill="#E8743B"/>
+    <rect x="212" y="80" width="44" height="50" fill="#F6E7C8"/>
+    <rect x="256" y="80" width="44" height="50" fill="#E8743B"/>
+    <circle cx="102" cy="130" r="22" fill="#E8743B"/>
+    <circle cx="146" cy="130" r="22" fill="#F6E7C8"/>
+    <circle cx="190" cy="130" r="22" fill="#E8743B"/>
+    <circle cx="234" cy="130" r="22" fill="#F6E7C8"/>
+    <circle cx="278" cy="130" r="22" fill="#E8743B"/>
+    <rect x="80" y="182" width="50" height="64" rx="4" fill="#2C5A4F"/>
+    <path d="M105 190 L121 207 L105 224 L89 207 Z" fill="#B6FF00"/>
+    <path d="M105 199 L113 207 L105 215 L97 207 Z" fill="#E8743B"/>
+    <path d="M105 230 L111 236 L105 242 L99 236 Z" fill="#F6E7C8"/>
+    <path d="M150 180 H190 A45 45 0 0 1 190 270 H150 Z" fill="#B6FF00"/>
+    <circle cx="204" cy="225" r="5" fill="#1F3D36"/>
+    <path d="M250 180 H264 V256 H300 V270 H250 Z" fill="#F6E7C8"/>
+    <line x1="70" y1="270" x2="310" y2="270" stroke="#F6E7C8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg></div>
+      <span class="logo-identifier"><span class="sw">Duka Langu</span><span class="en">My Shop</span></span>
+    </div>
+    <div class="second-holder">
+      <div class="language-toggle">
+        <button type="button" class="btn" data-lang="en">ENG</button>
+        <button type="button" class="btn active" data-lang="sw">KISW</button>
+      </div>
+      <button type="button" class="notification-bell" aria-label="Notifications"><i class="ri-notification-3-line"></i></button>
+      <button type="button" class="humberg" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <nav class="side-menu" id="sideMenu">
+    <form class="search-box">
+      <i class="ri-search-line search-icon"></i>
+      <input required id="only-input" class="firstInput" type="text" placeholder="Tafuta Bidhaa.." data-ph-sw="Tafuta Bidhaa.." data-ph-en="Search products..">
+    </form>
+    <a href="#"><i class="ri-home-4-line nav-icon"></i> <span class="sw">Nyumbani</span><span class="en">Home</span></a>
+    <a href="#"><i class="ri-store-2-line nav-icon"></i> <span class="sw">Bidhaa</span><span class="en">Products</span></a>
+    <a href="#"><i class="ri-line-chart-line nav-icon"></i> <span class="sw">Mauzo</span><span class="en">Sales</span></a>
+    <a href="#"><i class="ri-hand-coin-line nav-icon"></i> <span class="sw">Madeni</span><span class="en">Debts</span></a>
+    <a href="#"><i class="ri-wallet-3-line nav-icon"></i> <span class="sw">Malipo</span><span class="en">Payments</span></a>
+    <a href="#"><i class="ri-settings-3-line nav-icon"></i> <span class="sw">Mipangilio</span><span class="en">Settings</span></a>
+    <a href="#"><i class="ri-user-fill nav-icon"></i> <span class="sw">Akaunti</span><span class="en">Account</span></a>
+    <button type="button" id="voice" class="voice-input"><i class="ri-mic-fill calendar"></i><span class="sw">Sikiliza</span><span class="en">Listen</span></button>
+  </nav>
+
+  <main class="content-holder">
+    <section class="timer-holder">
+      <h1><span class="sw">Muhtasari wa Leo</span><span class="en">Today's Summary</span></h1>
+      <h2 class="timer">Jumatatu 07 Nov 2026 <i class="ri-calendar-line calendar"></i></h2>
+    </section>
+
+    <section class="cards-holder">
+      <div class="price-card">
+        <span class="indicator"><i class="ri-money-dollar-circle-line money"></i><span class="sw">Jumla ya Mauzo</span><span class="en">Total Sales</span></span>
+        <span class="transaction" id="total-sales">Ksh 0</span>
+      </div>
+      <div class="price-card">
+        <span class="indicator"><i class="ri-line-chart-line money"></i><span class="sw">Bidhaa Zilizouzwa</span><span class="en">Products Sold</span></span>
+        <span class="transaction" id="total-pcs">0 PCS</span>
+      </div>
+      <div class="price-card">
+        <span class="indicator" style="color:#000000;"><i class="ri-error-warning-fill money"></i><span class="sw">Madeni Hai</span><span class="en">Live Debts</span></span>
+        <span class="transaction">KSH 0.00</span>
+      </div>
+      <div class="price-card">
+        <span class="indicator"><i class="ri-alert-line"></i><span class="sw">Bidhaa zilizo pungua</span><span class="en">Low Stock</span></span>
+        <span class="transaction">0 Vifaa</span>
+      </div>
+    </section>
+
+    <section class="product-list">
+      <h2 class="single"><span class="sw">Bidhaa</span><span class="en">Products</span></h2>
+      <div class="products-grid">
+
+        <div class="product-container">
+          <img src="https://i.postimg.cc/xdZw0wjr/IMG-20261023-WA0524.jpg" alt="Cooking Oil">
+          <h2 class="product"><span class="sw">Mafuta ya Kupika</span><span class="en">Cooking Oil</span></h2>
+          <p class="price">Ksh <span class="price-value">350</span></p>
+          <small class="sticker"><span class="sw">Chagua Ukubwa</span><span class="en">Choose Size</span></small>
+          <div class="vareties">
+            <button type="button" class="quantity" data-price="180">500ml - 180</button>
+            <button type="button" class="quantity active" data-price="350">1L - 350</button>
+            <button type="button" class="quantity" data-price="650">2L - 650</button>
+          </div>
+          <div class="sales-btn">
+            <button type="button" class="subtract-btn" aria-label="Punguza / Remove one">&minus;</button>
+            <span class="items-pcs">0pcs</span>
+            <button type="button" class="add-btn" aria-label="Ongeza / Add one">+</button>
+          </div>
+        </div>
+
+        <div class="product-container">
+          <img src="https://i.postimg.cc/9FyN64w1/IMG-20261023-WA9197.jpg" alt="Maize flour">
+          <h2 class="product"><span class="sw">Unga wa Mahindi</span><span class="en">Maize Flour</span></h2>
+          <p class="price">Ksh <span class="price-value">190</span></p>
+          <small class="sticker"><span class="sw">Chagua Ukubwa</span><span class="en">Choose Size</span></small>
+          <div class="vareties">
+            <button type="button" class="quantity" data-price="95">1kg - 95</button>
+            <button type="button" class="quantity active" data-price="190">2kg - 190</button>
+          </div>
+          <div class="sales-btn">
+            <button type="button" class="subtract-btn">&minus;</button>
+            <span class="items-pcs">0pcs</span>
+            <button type="button" class="add-btn">+</button>
+          </div>
+        </div>
+
+        <div class="product-container">
+          <img src="https://i.postimg.cc/SKPByBQb/IMG-20261023-WA2735.jpg" alt="Fresh Drinks">
+          <h2 class="product"><span class="sw">Vinywaji</span><span class="en">Drinks</span></h2>
+          <p class="price">Ksh <span class="price-value">40</span></p>
+          <small class="sticker"><span class="sw">Chagua Ukubwa</span><span class="en">Choose Size</span></small>
+          <div class="vareties">
+            <button type="button" class="quantity active" data-price="40">300ml - 40</button>
+            <button type="button" class="quantity" data-price="60">500ml - 60</button>
+          </div>
+          <div class="sales-btn">
+            <button type="button" class="subtract-btn">&minus;</button>
+            <span class="items-pcs">0pcs</span>
+            <button type="button" class="add-btn">+</button>
+          </div>
+        </div>
+
+        <div class="product-container">
+          <img src="https://i.postimg.cc/Pq7gtgXg/IMG-20261023-WA6488.jpg" alt="Drinking Water">
+          <h2 class="product"><span class="sw">Maji Safi ya Kunywa</span><span class="en">Clean Drinking Water</span></h2>
+          <p class="price">Ksh <span class="price-value">50</span></p>
+          <small class="sticker"><span class="sw">Chagua Ukubwa</span><span class="en">Choose Size</span></small>
+          <div class="vareties">
+            <button type="button" class="quantity active" data-price="50">300ml - 50</button>
+            <button type="button" class="quantity" data-price="100">400ml - 100</button>
+            <button type="button" class="quantity" data-price="150">500ml - 150</button>
+          </div>
+          <div class="sales-btn">
+            <button type="button" class="subtract-btn">&minus;</button>
+            <span class="items-pcs">0pcs</span>
+            <button type="button" class="add-btn">+</button>
+          </div>
+        </div>
+
+        <div class="product-container">
+          <img src="https://i.postimg.cc/RFKJGzqX/IMG-20261023-WA7016.jpg" alt="Rice">
+          <h2 class="product"><span class="sw">Mchele</span><span class="en">Rice</span></h2>
+          <p class="price">Ksh <span class="price-value">320</span></p>
+          <small class="sticker"><span class="sw">Chagua Ukubwa</span><span class="en">Choose Size</span></small>
+          <div class="vareties">
+            <button type="button" class="quantity" data-price="160">1kg - 160</button>
+            <button type="button" class="quantity active" data-price="320">2kg - 320</button>
+          </div>
+          <div class="sales-btn">
+            <button type="button" class="subtract-btn">&minus;</button>
+            <span class="items-pcs">0pcs</span>
+            <button type="button" class="add-btn">+</button>
+          </div>
+        </div>
+
+        <div class="product-container">
+          <img src="https://i.postimg.cc/9X9YgvvV/IMG-20261023-WA0445.jpg" alt="Sugar">
+          <h2 class="product"><span class="sw">Sukari</span><span class="en">Sugar</span></h2>
+          <p class="price">Ksh <span class="price-value">160</span></p>
+          <small class="sticker"><span class="sw">Chagua Ukubwa</span><span class="en">Choose Size</span></small>
+          <div class="vareties">
+            <button type="button" class="quantity" data-price="80">500g - 80</button>
+            <button type="button" class="quantity active" data-price="160">1kg - 160</button>
+          </div>
+          <div class="sales-btn">
+            <button type="button" class="subtract-btn">&minus;</button>
+            <span class="items-pcs">0pcs</span>
+            <button type="button" class="add-btn">+</button>
+          </div>
+        </div>
+
+        <div class="product-container">
+          <img src="https://i.postimg.cc/T1WyhvX8/IMG-20261023-WA3230.jpg" alt="Salt">
+          <h2 class="product"><span class="sw">Chumvi</span><span class="en">Salt</span></h2>
+          <p class="price">Ksh <span class="price-value">100</span></p>
+          <small class="sticker"><span class="sw">Chagua Ukubwa</span><span class="en">Choose Size</span></small>
+          <div class="vareties">
+            <button type="button" class="quantity" data-price="50">1kg - 50</button>
+            <button type="button" class="quantity active" data-price="100">2kg - 100</button>
+          </div>
+          <div class="sales-btn">
+            <button type="button" class="subtract-btn">&minus;</button>
+            <span class="items-pcs">0pcs</span>
+            <button type="button" class="add-btn">+</button>
+          </div>
+        </div>
+
+        <div class="product-container">
+          <img src="https://i.postimg.cc/cJzpsp1y/IMG-20261023-WA7114.jpg" alt="Soap">
+          <h2 class="product"><span class="sw">Sabuni ya Usafi 500g</span><span class="en">Cleaning Soap 500g</span></h2>
+          <p class="price">Ksh <span class="price-value">50</span></p>
+          <small class="sticker"><span class="sw">Chagua Ukubwa</span><span class="en">Choose Size</span></small>
+          <div class="vareties">
+            <button type="button" class="quantity active" data-price="50">500g - 50</button>
+            <button type="button" class="quantity" data-price="90">1kg - 90</button>
+          </div>
+          <div class="sales-btn">
+            <button type="button" class="subtract-btn">&minus;</button>
+            <span class="items-pcs">0pcs</span>
+            <button type="button" class="add-btn">+</button>
+          </div>
+        </div>
+
+        <div class="product-container">
+          <img src="https://i.postimg.cc/Kzgd40js/IMG-20261023-WA9271.jpg" alt="Natural Fruit Drinks">
+          <h2 class="product"><span class="sw">Sharubati</span><span class="en">Juice</span></h2>
+          <p class="price">Ksh <span class="price-value">80</span></p>
+          <small class="sticker"><span class="sw">Chagua Ukubwa</span><span class="en">Choose Size</span></small>
+          <div class="vareties">
+            <button type="button" class="quantity active" data-price="80">500ml - 80</button>
+            <button type="button" class="quantity" data-price="150">1L - 150</button>
+          </div>
+          <div class="sales-btn">
+            <button type="button" class="subtract-btn">&minus;</button>
+            <span class="items-pcs">0pcs</span>
+            <button type="button" class="add-btn">+</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-buttons">
+      <button type="button" class="fot-btn" id="product-add"><span class="sw">+ Ongeza bidhaa</span><span class="en">+ Add Product</span></button>
+      <button type="button" class="fot-btn" id="new-sales"><i class="ri-shopping-cart-line"></i> <span class="sw">+ Mauzo Mapya</span><span class="en">+ New Sale</span></button>
+      <button type="button" class="fot-btn" id="new-debts"><i class="ri-list-line"></i> <span class="sw">Deni jipya</span><span class="en">New Debt</span></button>
+    </div>
+    <div class="footer-dashboard">
+      <i class="ri-calendar-line separator"></i>
+      <span class="sw">Leo:</span><span class="en">Today:</span> <span class="sw">Mauzo</span><span class="en">Sales</span> Ksh <span class="daily-sales">0.00</span>
+      <span class="separator">|</span>
+      <span class="sw">Faida</span><span class="en">Profit</span> Ksh <span class="profit">0.00</span>
+      <span class="separator">|</span>
+      <span class="sw">Madeni</span><span class="en">Debts</span> <span class="debts">0.00</span>
+    </div>
+    <span class="copy-wright">&copy; Duka Langu &bull; Kapkures, Kenya &bull; <span class="sw">Leo</span><span class="en">Today</span></span>
+  </footer>
+
+  <!-- MODAL: ADD PRODUCT -->
+<div id="addProductModal" class="modal" style="display:none;">
+  <div class="modal-box">
+    <h3><span class="sw">Ongeza Bidhaa Mpya</span><span class="en">Add New Product</span></h3>
+    <input id="newProdName" placeholder="Jina la Bidhaa / Product Name">
+    <input id="newProdPrice" type="number" placeholder="Bei / Price e.g 350">
+    <input id="newProdImg" placeholder="Link ya Picha (hiari)">
+    <button id="saveProduct" class="fot-btn">Save / Hifadhi</button>
+    <button class="fot-btn close-modal">Funga / Close</button>
+  </div>
+</div>
+
+<!-- MODAL: NEW DEBT -->
+<div id="addDebtModal" class="modal" style="display:none;">
+  <div class="modal-box">
+    <h3><span class="sw">Deni Jipya</span><span class="en">New Debt</span></h3>
+    <input id="debtName" placeholder="Jina la Mteja / Customer Name">
+    <input id="debtItem" placeholder="Bidhaa / Item e.g Mafuta">
+    <input id="debtAmount" type="number" placeholder="Kiasi / Amount e.g 350">
+    <button id="saveDebt" class="fot-btn">Save / Hifadhi</button>
+    <button class="fot-btn close-modal">Funga / Close</button>
+  </div>
+</div>
+  <script src="index.js" defer></script>
+</body>
+</html>
