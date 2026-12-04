@@ -50,7 +50,7 @@ header{
   align-items: center;
   background: var(--teal);
   padding: 8px 10px;
-  gap: 8px;
+  gap: 6px;
   min-height: 60px;
   font-family: var(--font-heading);
   font-size: var(--font-size-large);
