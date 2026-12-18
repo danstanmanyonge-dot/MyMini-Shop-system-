@@ -47,6 +47,7 @@ html[data-lang="en"] .sw{ display: none; }
 header{
   display: grid;
   grid-template-columns: 28px 30px 60px 70px;
+  justify-content: space-between;
   align-items: center;
   background: var(--teal);
   padding: 8px 10px;
