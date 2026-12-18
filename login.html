@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duka Langu Login</title>
+    <style>
+      *{ padding: 0; box-sizing: border-box; margin: 0; }
+      :root{ --bg: #C6EBD3; --text: #0E4A5A; --text-light: #f5f1f1; --accent: #B6FF00; --accent-hover: #cbff4d; --error: #ffb4a8; }
+      body{ background: var(--bg); color: var(--text-light); font-size: clamp(0.9rem, 1vw, 1rem); font-family: Arial, Helvetica, sans-serif; }
+      main{ padding: 24px; margin: 3rem auto; display: grid; gap: 1.6rem; background: var(--text); width: min(90%, 420px); border-radius: 10px; }
+      .logo{ display: flex; justify-content: center; text-align: center; align-items: center; gap: 12px; font-size: clamp(1.4rem, 4vw, 1.8rem); font-weight: 800; }
+      .direction-holder{ display: flex; flex-direction: column; justify-content: center; text-align: center; gap: 0.5rem; }
+      .greetings{ font-size: clamp(1.5rem, 5vw, 1.9rem); font-weight: 800; }
+      .holder-1{ padding: 0; display: flex; flex-direction: column; gap: 0.5rem; justify-content: flex-start; width: 100%; }
+      .input-wrap{ position: relative; display: flex; }
+      .input-wrap input{ width: 100%; padding-right: 48px; }
+      form{ display: flex; flex-direction: column; gap: 1rem; }
+      input[type="text"], input[type="password"]{ padding: 12px; border: none; border-radius: 10px; font-size: 1rem; }
+      #form-error{ background: rgba(255, 180, 168, 0.12); border-left: 4px solid var(--error); color: var(--error); padding: 10px 12px; border-radius: 6px; font-weight: 700; }
+      #form-error[hidden]{ display: none; }
+      #Login{ padding: 12px; border: none; border-radius: 8px; font-weight: 700; font-size: 1rem; background: var(--accent); color: var(--text); cursor: pointer; transition: background 0.15s ease; }
+      #Login:hover{ background: var(--accent-hover); }
+      #Login:disabled{ opacity: 0.7; cursor: wait; }
+      .important-notice{ display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+      #forgot-password{ border: none; background: none; padding: 8px; color: #ffff00; font-weight: 800; font-size: clamp(0.9rem, 2vw, 1.1rem); cursor: pointer; }
+      #sign-up{ border: none; background: none; padding: 8px; font-size: clamp(0.9rem, 2vw, 1.1rem); color: #000561; font-weight: 800; cursor: pointer; }
+      #forgot-password:hover, #sign-up:hover{ text-decoration: underline; }
+      .checked{ align-items: center; display: flex; justify-content: center; gap: 12px; }
+      footer{ display: flex; justify-content: center; align-items: center; gap: 14px; color: var(--text); flex-wrap: wrap; }
+      .logo-svg{ width: 50px; height: 50px; box-shadow: 1px 1px 1px 1px #fdef22; border-radius: 20%; }
+      #eye-btn{ background: white; border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; justify-content: center; align-items: center; position: absolute; top: 50%; right: 8px; transform: translateY(-50%); cursor: pointer; }
+      .sr-only{ position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      :focus-visible{ outline: 3px solid var(--accent); outline-offset: 2px; }
+      footer :focus-visible{ outline-color: var(--text); }
+      .login-info{ background: rgba(255,255,255,0.10); padding: 12px; border-radius: 10px; text-align: center; font-size: 0.9rem; }
+      @media (min-width: 768px){ main{ margin-top: 15vh; } }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="logo">
+        <svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="30 20 320 320" aria-hidden="true" focusable="false">
+          <rect x="40" y="30" width="300" height="300" rx="60" fill="#1F3D36"/>
+          <g transform="translate(190 180) scale(1.1) translate(-190 -168)">
+            <rect x="70" y="66" width="240" height="14" rx="4" fill="#B6FF00"/>
+            <rect x="80" y="80" width="44" height="50" fill="#E8743B"/>
+            <rect x="124" y="80" width="44" height="50" fill="#F6E7C8"/>
+            <rect x="168" y="80" width="44" height="50" fill="#E8743B"/>
+            <rect x="212" y="80" width="44" height="50" fill="#F6E7C8"/>
+            <rect x="256" y="80" width="44" height="50" fill="#E8743B"/>
+            <circle cx="102" cy="130" r="22" fill="#E8743B"/>
+            <circle cx="146" cy="130" r="22" fill="#F6E7C8"/>
+            <circle cx="190" cy="130" r="22" fill="#E8743B"/>
+            <circle cx="234" cy="130" r="22" fill="#F6E7C8"/>
+            <circle cx="278" cy="130" r="22" fill="#E8743B"/>
+            <rect x="80" y="182" width="50" height="64" rx="4" fill="#2C5A4F"/>
+            <path d="M105 190 L121 207 L105 224 L89 207 Z" fill="#B6FF00"/>
+            <path d="M105 199 L113 207 L105 215 L97 207 Z" fill="#E8743B"/>
+            <path d="M105 230 L111 236 L105 242 L99 236 Z" fill="#F6E7C8"/>
+            <path d="M150 180 H190 A45 45 0 0 1 190 270 H150 Z" fill="#B6FF00"/>
+            <circle cx="204" cy="225" r="5" fill="#1F3D36"/>
+            <path d="M250 180 H264 V256 H300 V270 H250 Z" fill="#F6E7C8"/>
+            <line x1="70" y1="270" x2="310" y2="270" stroke="#F6E7C8" stroke-width="3" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span id="shopNameLogin">Duka Langu</span>
+      </div>
+
+      <div class="direction-holder">
+        <h1 class="greetings" id="login-heading">Welcome Back!</h1>
+        <p id="login-intro">Please login to continue to your store dashboard.</p>
+      </div>
+
+      <form id="login-form" aria-labelledby="login-heading" aria-describedby="login-intro">
+        <p id="form-error" role="alert" aria-atomic="true" hidden></p>
+        <p id="login-status" class="sr-only" role="status" aria-live="polite"></p>
+
+        <div class="holder-1">
+          <label for="user">User Name or Email:</label>
+          <input required aria-required="true" type="text" id="user" name="user" autocomplete="username">
+        </div>
+
+        <div class="holder-1">
+          <label for="password">Enter Your Password:</label>
+          <div class="input-wrap">
+            <input required aria-required="true" type="password" id="password" name="password" autocomplete="current-password">
+            <button type="button" id="eye-btn" aria-label="Show password" aria-controls="password" aria-pressed="false">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a8a9e" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="extra-details">
+          <div class="important-notice">
+            <div class="checked">
+              <input type="checkbox" id="only-checkbox" name="remember">
+              <label for="only-checkbox">Remember me</label>
+            </div>
+            <button type="button" id="forgot-password">Forgot Password?</button>
+          </div>
+        </div>
+
+        <button type="submit" id="Login">Login</button>
+        <p id="demoHint" style="text-align:center; font-size:0.85rem; opacity:0.8;">Demo: Password ni <b>duka123</b> - badilisha kwenye Akaunti</p>
+
+        <!-- HAPO CHINI - INABADILIKA UKIBADILI KWENYE AKAUNTI -->
+        <div class="login-info" id="loginInfo">
+          Karibu, <b id="infoUser">Muuza Duka</b><br>
+          <span id="infoShop">Duka Langu</span> • <span id="infoPhone">-</span>
+        </div>
+      </form>
+    </main>
+
+    <footer>
+      <p>Don't have an account?</p>
+      <button type="button" id="sign-up">Sign up</button>
+    </footer>
+
+    <script>
+      const form = document.getElementById("login-form");
+      const userInput = document.getElementById("user");
+      const passwordInput = document.getElementById("password");
+      const privacyBtn = document.getElementById("eye-btn");
+      const loginBtn = document.getElementById("Login");
+      const errorBox = document.getElementById("form-error");
+
+      const eyeOpen = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a8a9e" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+      const eyeClosed = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a8a9e" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M2 12s3.5-7 10-7c1.5 0 2.8.4 4 1"/><path d="M22 12s-3.5 7-10 7c-1.5 0-2.8-.4-4-1"/><circle cx="12" cy="12" r="3"/></svg>`;
+      privacyBtn.addEventListener("click", () => {
+        const isHidden = passwordInput.type === "password";
+        passwordInput.type = isHidden ? "text" : "password";
+        privacyBtn.innerHTML = isHidden ? eyeClosed : eyeOpen;
+        privacyBtn.setAttribute("aria-pressed", String(isHidden));
+      });
+
+      const fields = [userInput, passwordInput];
+      function showError(message) {
+        errorBox.textContent = message;
+        errorBox.hidden = false;
+        fields.forEach((field) => {
+          field.setAttribute("aria-invalid", "true");
+          field.setAttribute("aria-describedby", "form-error");
+        });
+        fields[0].focus();
+      }
+      function hideError() {
+        errorBox.hidden = true;
+        fields.forEach((field) => {
+          field.removeAttribute("aria-invalid");
+          field.removeAttribute("aria-describedby");
+        });
+      }
+      const statusBox = document.getElementById("login-status");
+      function setLoading(isLoading) {
+        loginBtn.disabled = isLoading;
+        loginBtn.textContent = isLoading ? "Logging in..." : "Login";
+        loginBtn.setAttribute("aria-busy", String(isLoading));
+        statusBox.textContent = isLoading ? "Logging in, please wait." : "";
+      }
+
+      // === FIX: SOMA JINA + DUKA + PASSWORD KUTOKA AKAUNTI ===
+      const jinaLaDuka = localStorage.getItem('dukaJina') || 'Duka Langu';
+      const jinaLaUser = localStorage.getItem('dukaUser') || '';
+      const simuYaUser = localStorage.getItem('dukaPhone') || '-';
+      document.getElementById('shopNameLogin').textContent = jinaLaDuka;
+      document.getElementById('infoUser').textContent = jinaLaUser || 'Muuza Duka';
+      document.getElementById('infoShop').textContent = jinaLaDuka;
+      document.getElementById('infoPhone').textContent = simuYaUser;
+      if (localStorage.getItem('dukaPassword')) {
+        document.getElementById('demoHint').innerHTML = 'Use  password you registered  with your <b>Account</b>';
+      }
+
+      // FIX: Hii ndio inaunganisha Login na POS - sasa inasoma password mpya
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        hideError();
+        setLoading(true);
+
+        const jina = userInput.value.trim();
+        const pass = passwordInput.value.trim();
+
+        setTimeout(() => {
+          // SOMA PASSWORD MPYA - kama hakuna, tumia duka123 ya zamani
+          const passwordSahihi = localStorage.getItem('dukaPassword') || 'duka123';
+          // SOMA JINA - kama umeweka jina kwenye Akaunti, lazima lilingane
+          const jinaSahihi = localStorage.getItem('dukaUser') || '';
+
+          let jinaSawa = true;
+          if (jinaSahihi && jina.toLowerCase() !== jinaSahihi.toLowerCase()) {
+            jinaSawa = false;
+          }
+
+          if (pass === passwordSahihi && jina !== "" && jinaSawa) {
+            localStorage.setItem("ameshalogin", "ndio");
+            // Hifadhi kwa majina YOTE mawili ili Akaunti na Login zielewane
+            localStorage.setItem("jinaLaUser", jina);
+            localStorage.setItem("dukaUser", jina);
+            const remember = document.getElementById("only-checkbox").checked;
+            if (remember) localStorage.setItem("dukaRemember", jina);
+            window.location.href = "index.html";
+          } else {
+            setLoading(false);
+            if (!jinaSawa) {
+              showError("Name is incorrect.  Name registered with is: " + jinaSahihi);
+            } else {
+              showError("Wrong username or password. Please try again.");
+            }
+          }
+        }, 500);
+      });
+
+      window.addEventListener("pageshow", () => setLoading(false));
+
+      const savedUser = localStorage.getItem("dukaRemember") || localStorage.getItem("dukaUser") || localStorage.getItem("jinaLaUser");
+      if (savedUser) userInput.value = savedUser;
+
+      if (localStorage.getItem("ameshalogin") === "ndio") {
+        window.location.href = "index.html";
+      }
+
+      if (new URLSearchParams(window.location.search).has("error")) {
+        showError("Wrong username or password. Please try again.");
+      }
+    </script>
+  </body>
+</html>

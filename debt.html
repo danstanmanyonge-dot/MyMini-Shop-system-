@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="sw" data-lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duka Langu - Madeni</title>
+  <link rel="icon" type="image/svg+xml" href="duka-langu-icon-lime.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .debt-form { background:#fff; padding:16px; border-radius:14px; display:flex; flex-direction:column; gap:10px; margin-bottom:16px; }
+    .debt-form input, .debt-form select { padding:12px; border:1px solid #ddd; border-radius:10px; font-size:15px; width:100%; box-sizing:border-box; font-family:Inter, sans-serif; }
+    .debt-card { background:#fff; padding:14px; border-radius:14px; display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px; border-left:5px solid #E8743B; }
+    .debt-info b { font-size:16px; display:block; font-family:Poppins, sans-serif; }
+    .debt-info small { color:#666; }
+    .debt-amount { font-weight:800; font-size:17px; color:#E8743B; white-space:nowrap; }
+    .debt-actions { display:flex; gap:6px; margin-top:6px; justify-content:flex-end; flex-wrap:wrap; }
+    .pay-btn { background:#B6FF00; border:none; padding:8px 12px; border-radius:8px; font-weight:700; cursor:pointer; font-family:Inter, sans-serif; }
+    .del-btn { background:#ffe1e1; border:none; padding:8px 10px; border-radius:8px; cursor:pointer; }
+    #searchDebt { width:100%; padding:12px; border:1px solid #ddd; border-radius:10px; margin-bottom:12px; box-sizing:border-box; font-family:Inter, sans-serif; }
+    .payment-row { background:#E8F5EE; padding:10px 12px; border-radius:10px; display:flex; justify-content:space-between; margin-bottom:8px; font-size:14px; }
+    .payment-row b { color:#0E4A5A; }
+    .bell-box{ position: relative; }
+.bell-count{ position: absolute; top: -5px; right: -2px; background: red; color: white; font-size: 0.65rem; padding: 2px 6px; border-radius: 50%; display: none; }
+.notif-panel{ display: none; position: absolute; right: 0; top: 40px; width: 280px; background: white; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.2); z-index: 100; padding: 12px; color: #333; }
+.notif-panel.open{ display: block; }
+.notif-deni{ background: #ffe5e5; border-left: 5px solid #ff2d2d; padding: 10px; border-radius: 8px; margin-bottom: 8px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="duka-logo-holder">
+      <div class="duka-logo" aria-hidden="true"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="30 20 320 320" aria-hidden="true" focusable="false">
+  <rect x="40" y="30" width="300" height="300" rx="60" fill="#1F3D36"/>
+  <g transform="translate(190 180) scale(1.1) translate(-190 -168)">
+    <rect x="70" y="66" width="240" height="14" rx="4" fill="#B6FF00"/>
+    <rect x="80" y="80" width="44" height="50" fill="#E8743B"/>
+    <rect x="124" y="80" width="44" height="50" fill="#F6E7C8"/>
+    <rect x="168" y="80" width="44" height="50" fill="#E8743B"/>
+    <rect x="212" y="80" width="44" height="50" fill="#F6E7C8"/>
+    <rect x="256" y="80" width="44" height="50" fill="#E8743B"/>
+    <circle cx="102" cy="130" r="22" fill="#E8743B"/>
+    <circle cx="146" cy="130" r="22" fill="#F6E7C8"/>
+    <circle cx="190" cy="130" r="22" fill="#E8743B"/>
+    <circle cx="234" cy="130" r="22" fill="#F6E7C8"/>
+    <circle cx="278" cy="130" r="22" fill="#E8743B"/>
+    <rect x="80" y="182" width="50" height="64" rx="4" fill="#2C5A4F"/>
+    <path d="M105 190 L121 207 L105 224 L89 207 Z" fill="#B6FF00"/>
+    <path d="M105 199 L113 207 L105 215 L97 207 Z" fill="#E8743B"/>
+    <path d="M105 230 L111 236 L105 242 L99 236 Z" fill="#F6E7C8"/>
+    <path d="M150 180 H190 A45 45 0 0 1 190 270 H150 Z" fill="#B6FF00"/>
+    <circle cx="204" cy="225" r="5" fill="#1F3D36"/>
+    <path d="M250 180 H264 V256 H300 V270 H250 Z" fill="#F6E7C8"/>
+    <line x1="70" y1="270" x2="310" y2="270" stroke="#F6E7C8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg></div>
+      <span class="logo-identifier"><span class="sw">Duka Langu</span><span class="en">My Shop</span></span>
+    </div>
+    <div class="second-holder">
+      <div class="language-toggle">
+        <button type="button" class="btn" data-lang="en">ENG</button>
+        <button type="button" class="btn active" data-lang="sw">KISW</button>
+      </div>
+      <div class="bell-box" style="position: relative;">
+     <button type="button" class="notification-bell" id="bellBtn" aria-label="Notifications">
+    <i class="ri-notification-3-line"></i>
+    <span class="bell-count" id="bellCount">0</span>
+  </button>
+     <div class="notif-panel" id="notifPanel">
+    <h3>Notifications</h3>
+    <div id="notifList"></div>
+    </div>
+      </div>
+      <button type="button" class="humberg" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <nav class="side-menu" id="sideMenu">
+    <form class="search-box">
+      <i class="ri-search-line search-icon"></i>
+      <input id="only-input" class="firstInput" type="text" placeholder="Tafuta Mteja.." data-ph-sw="Tafuta Mteja.." data-ph-en="Search customer..">
+    </form>
+    <a href="index.html"><i class="ri-home-4-line nav-icon"></i> <span class="sw">Nyumbani</span><span class="en">Home</span></a>
+    <a href="products.html"><i class="ri-store-2-line nav-icon"></i> <span class="sw">Bidhaa</span><span class="en">Products</span></a>
+    <a href="index.html"><i class="ri-line-chart-line nav-icon"></i> <span class="sw">Mauzo</span><span class="en">Sales</span></a>
+    <a href="debt.html"><i class="ri-hand-coin-line nav-icon"></i> <span class="sw">Madeni</span><span class="en">Debts</span></a>
+    <a href="Payments.html"><i class="ri-wallet-3-line nav-icon"></i> <span class="sw">Malipo</span><span class="en">Payments</span></a>
+    <a href="settings.html"><i class="ri-settings-3-line nav-icon"></i> <span class="sw">Mipangilio</span><span class="en">Settings</span></a>
+    <a href="account.html"><i class="ri-user-fill nav-icon"></i> <span class="sw">Akaunti</span><span class="en">Account</span></a>
+    <a href="#" id="logoutBtn"><i class="ri-logout-box-line nav-icon"></i><span class="sw">Toka</span><span class="en">Logout</span></a>
+    <button type="button" id="voice" class="voice-input"><i class="ri-mic-fill calendar"></i><span class="sw">Sikiliza</span><span class="en">Listen</span></button>
+  </nav>
+
+  <main class="content-holder">
+    <section class="timer-holder">
+      <h1><span class="sw">Madeni ya Wateja</span><span class="en">Customer Debts</span></h1>
+      <h2 class="timer"><span class="sw">Jumla ya Madeni:</span><span class="en">Total Debts:</span> <span id="totalDebt">Ksh 0</span></h2>
+    </section>
+
+    <section class="cards-holder">
+      <div class="price-card">
+        <span class="indicator"><i class="ri-error-warning-fill money"></i><span class="sw">Madeni Hai</span><span class="en">Live Debts</span></span>
+        <span class="transaction" id="total-debts-card">KSH 0.00</span>
+      </div>
+      <div class="price-card">
+        <span class="indicator"><i class="ri-wallet-3-line money"></i><span class="sw">Malipo Leo</span><span class="en">Paid Today</span></span>
+        <span class="transaction" id="total-paid-today">KSH 0.00</span>
+      </div>
+      <div class="price-card">
+        <span class="indicator"><i class="ri-user-fill money"></i><span class="sw">Wateja Wanadaiwa</span><span class="en">Customers Owing</span></span>
+        <span class="transaction" id="total-customers">0</span>
+      </div>
+    </section>
+
+    <section class="product-list">
+      <h2 class="single"><span class="sw">Deni Jipya</span><span class="en">New Debt</span></h2>
+      <div class="debt-form">
+        <input id="debtName" placeholder="Jina la Mteja / Customer Name">
+        <select id="debtProduct">
+          <option value="">-- Chagua Bidhaa / Choose Product --</option>
+        </select>
+        <select id="debtSize">
+          <option value="">-- Chagua Ukubwa / Choose Size --</option>
+        </select>
+        <input id="debtPcs" type="number" placeholder="Pcs ngapi? e.g 2" min="1" value="1">
+        <input id="debtPrice" type="number" placeholder="Bei ya 1pc - itajaza yenyewe" readonly>
+        <input id="debtAmount" type="number" placeholder="Jumla / Total - itajaza yenyewe" readonly>
+        <p id="debtStockInfo" style="font-size:0.85rem; color:#666; margin:0;"></p>
+        <input id="debtItem" placeholder="Au andika Bidhaa nyingine (hiari) / Other item">
+        <input id="debtPhone" placeholder="Namba ya Simu (hiari) / Phone (optional)">
+        <button type="button" class="fot-btn" id="saveDebtBtn" style="justify-content:center;"><i class="ri-list-line"></i> <span class="sw">Hifadhi Deni</span><span class="en">Save Debt</span></button>
+      </div>
+
+      <h2 class="single"><span class="sw">Orodha ya Madeni</span><span class="en">Debts List</span></h2>
+      <input id="searchDebt" placeholder="Tafuta jina... / Search name...">
+      <div id="debtsList"></div>
+      <p id="noDebt" style="text-align:center; color:#888;">Hakuna deni bado / No debts yet</p>
+
+      <h2 class="single" style="margin-top:20px;"><span class="sw">Historia ya Malipo</span><span class="en">Payment History</span></h2>
+      <div id="paymentsList"></div>
+      <p id="noPayment" style="text-align:center; color:#888;">Hakuna malipo bado / No payments yet</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-buttons">
+      <button type="button" class="fot-btn" id="product-add"><span class="sw">+ Ongeza bidhaa</span><span class="en">+ Add Product</span></button>
+      <button type="button" class="fot-btn" id="new-sales"><i class="ri-shopping-cart-line"></i> <span class="sw">+ Mauzo Mapya</span><span class="en">+ New Sale</span></button>
+      <button type="button" class="fot-btn" id="new-debts"><i class="ri-list-line"></i> <span class="sw">Deni jipya</span><span class="en">New Debt</span></button>
+    </div>
+    <div class="footer-dashboard">
+      <i class="ri-calendar-line separator"></i>
+      <span class="sw">Leo:</span><span class="en">Today:</span> <span class="sw">Mauzo</span><span class="en">Sales</span> Ksh <span class="daily-sales">0.00</span>
+      <span class="separator">|</span>
+      <span class="sw">Faida</span><span class="en">Profit</span> Ksh <span class="profit">0.00</span>
+      <span class="separator">|</span>
+      <span class="sw">Madeni</span><span class="en">Debts</span> <span class="debts">0.00</span>
+    </div>
+    <span class="copy-wright">&copy; Duka Langu &bull; Kapkures, Kenya &bull; <span class="sw">Leo</span><span class="en">Today</span></span>
+  </footer>
+
+  <div id="addDebtModal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <h3><span class="sw">Deni Jipya</span><span class="en">New Debt</span></h3>
+      <input id="debtNameModal" placeholder="Jina la Mteja / Customer Name">
+      <input id="debtItemModal" placeholder="Bidhaa / Item e.g Mafuta">
+      <input id="debtAmountModal" type="number" placeholder="Kiasi / Amount e.g 350">
+      <button id="saveDebt" class="fot-btn">Save / Hifadhi</button>
+      <button class="fot-btn close-modal">Funga / Close</button>
+    </div>
+  </div>
+
+  <div id="payModal" class="modal" style="display:none;">
+    <div class="modal-box">
+      <h3 id="payTitle">Lipa Deni</h3>
+      <p id="payInfo" style="color:#666; font-size:14px;"></p>
+      <input id="payAmount" type="number" placeholder="Kiasi alicholipa / Amount paid e.g 400">
+      <button id="confirmPay" class="fot-btn" style="background:#B6FF00; color:#0E4A5A;">Lipa / Pay</button>
+      <button class="fot-btn close-pay-modal">Funga / Close</button>
+    </div>
+  </div>
+
+<script>
+if (localStorage.getItem("ameshalogin") !== "ndio") { window.location.href = "login.html"; }
+
+let madeni = JSON.parse(localStorage.getItem('madeniDuka')) || [];
+let malipo = JSON.parse(localStorage.getItem('malipoDuka')) || [];
+let deniLinalolipwaId = null;
+
+// ===== BIDHAA KWA AJILI YA DENI - SASA NA SIZE + STOCK =====
+const bidhaaZaMsingi = [
+  { id: 1, jina_sw: "Mafuta ya Kupika", sizes: [{label:"500ml", bei:180, idadi:10}, {label:"1L", bei:350, idadi:10}, {label:"2L", bei:650, idadi:5}] },
+  { id: 2, jina_sw: "Unga wa Mahindi", sizes: [{label:"1kg", bei:95, idadi:15}, {label:"2kg", bei:190, idadi:15}] },
+  { id: 3, jina_sw: "Vinywaji", sizes: [{label:"300ml", bei:40, idadi:20}, {label:"500ml", bei:60, idadi:20}] },
+  { id: 4, jina_sw: "Maji Safi ya Kunywa", sizes: [{label:"300ml", bei:50, idadi:20}, {label:"400ml", bei:100, idadi:15}, {label:"500ml", bei:150, idadi:10}] },
+  { id: 5, jina_sw: "Mchele", sizes: [{label:"1kg", bei:160, idadi:12}, {label:"2kg", bei:320, idadi:12}] },
+  { id: 6, jina_sw: "Sukari", sizes: [{label:"500g", bei:80, idadi:8}, {label:"1kg", bei:160, idadi:8}] },
+  { id: 7, jina_sw: "Chumvi", sizes: [{label:"1kg", bei:50, idadi:10}, {label:"2kg", bei:100, idadi:10}] },
+  { id: 8, jina_sw: "Sabuni ya Usafi 500g", sizes: [{label:"500g", bei:50, idadi:15}, {label:"1kg", bei:90, idadi:10}] },
+  { id: 9, jina_sw: "Sharubati", sizes: [{label:"500ml", bei:80, idadi:18}, {label:"1L", bei:150, idadi:10}] }
+];
+let bidhaaMpya = JSON.parse(localStorage.getItem('dukaBidhaaMpya') || '[]');
+let bidhaaZangu = [...bidhaaZaMsingi, ...bidhaaMpya];
+// Rudisha Stock halisi kutoka dukaStock
+let stockMap = JSON.parse(localStorage.getItem('dukaStock') || '{}');
+bidhaaZangu.forEach(b => {
+  if(!b.sizes) b.sizes = [{label:"1", bei:0, idadi:10}];
+  b.sizes.forEach(s => {
+    let key = String(b.id)+"|"+s.label;
+    if(stockMap[key] !== undefined) s.idadi = stockMap[key];
+  });
+});
+function hifadhiStock(){
+  let map = {};
+  bidhaaZangu.forEach(b => b.sizes.forEach(s => map[String(b.id)+"|"+s.label] = s.idadi));
+  localStorage.setItem('dukaStock', JSON.stringify(map));
+  let mpya = JSON.parse(localStorage.getItem('dukaBidhaaMpya') || '[]');
+  mpya.forEach(s => { let h = bidhaaZangu.find(b=>String(b.id)===String(s.id)); if(h) s.sizes = h.sizes; });
+  localStorage.setItem('dukaBidhaaMpya', JSON.stringify(mpya));
+}
+
+const list = document.getElementById('debtsList');
+const paymentsListEl = document.getElementById('paymentsList');
+const totalEl = document.getElementById('totalDebt');
+const totalCard = document.getElementById('total-debts-card');
+const totalCust = document.getElementById('total-customers');
+const totalPaidEl = document.getElementById('total-paid-today');
+const noDebtEl = document.getElementById('noDebt');
+const noPaymentEl = document.getElementById('noPayment');
+
+// ===== JAZA BIDHAA KWENYE DROPDOWN =====
+function jazaBidhaa(){
+  const sel = document.getElementById('debtProduct');
+  if(!sel) return;
+  sel.innerHTML = '<option value="">-- Chagua Bidhaa / Choose Product --</option>';
+  bidhaaZangu.forEach(b => {
+    let opt = document.createElement('option');
+    opt.value = b.id; opt.textContent = b.jina_sw;
+    sel.appendChild(opt);
+  });
+}
+function updateDebtCalc(){
+  const prodSel = document.getElementById('debtProduct');
+  const sizeSel = document.getElementById('debtSize');
+  const pcsEl = document.getElementById('debtPcs');
+  const priceEl = document.getElementById('debtPrice');
+  const amountEl = document.getElementById('debtAmount');
+  const infoEl = document.getElementById('debtStockInfo');
+  let bidhaa = bidhaaZangu.find(b => String(b.id) === String(prodSel.value));
+  if(!bidhaa) return;
+  let sizeObj = bidhaa.sizes.find(s => s.label === sizeSel.value) || bidhaa.sizes[0];
+  let pcs = Number(pcsEl.value) || 1;
+  priceEl.value = sizeObj.bei;
+  amountEl.value = sizeObj.bei * pcs;
+  infoEl.textContent = `Stock ya ${sizeObj.label}: ${sizeObj.idadi} pcs - Bei: Ksh ${sizeObj.bei}`;
+}
+document.getElementById('debtProduct').addEventListener('change', () => {
+  const prodSel = document.getElementById('debtProduct');
+  const sizeSel = document.getElementById('debtSize');
+  let bidhaa = bidhaaZangu.find(b => String(b.id) === String(prodSel.value));
+  sizeSel.innerHTML = '<option value="">-- Chagua Ukubwa --</option>';
+  if(bidhaa){
+    bidhaa.sizes.forEach(s => {
+      let opt = document.createElement('option');
+      opt.value = s.label; opt.textContent = `${s.label} - Ksh ${s.bei} (${s.idadi}pcs)`;
+      sizeSel.appendChild(opt);
+    });
+    sizeSel.value = bidhaa.sizes[1]?.label || bidhaa.sizes[0]?.label;
+  }
+  updateDebtCalc();
+});
+document.getElementById('debtSize').addEventListener('change', updateDebtCalc);
+document.getElementById('debtPcs').addEventListener('input', updateDebtCalc);
+
+function choraMadeni(filterText = '') {
+  list.innerHTML = '';
+  let yaKuonyesha = madeni.filter(m => m.jina.toLowerCase().includes(filterText.toLowerCase()));
+  if (yaKuonyesha.length === 0) { noDebtEl.style.display = 'block'; } else { noDebtEl.style.display = 'none'; }
+  yaKuonyesha.forEach((m) => {
+    const div = document.createElement('div');
+    div.className = 'debt-card';
+    // Maelezo kamili: Bidhaa + Size + Pcs + Bei
+    let maelezo = m.bidhaa || 'Bidhaa';
+    if(m.size) maelezo += ' - ' + m.size;
+    if(m.pcs) maelezo += ' x' + m.pcs + 'pcs';
+    if(m.bei) maelezo += ' @ Ksh ' + Number(m.bei).toLocaleString();
+    div.innerHTML = `
+      <div class="debt-info"><b>${m.jina}</b><small>${maelezo} • ${m.tarehe} ${m.simu ? '• ' + m.simu : ''}</small><br><small style="color:#0E4A5A; font-weight:700;"><span class="sw">Amelipa</span><span class="en">Paid</span>: Ksh ${(m.amelipa || 0).toLocaleString()} / <span class="sw">Jumla</span><span class="en">Total</span>: Ksh ${(Number(m.kiasi) + Number(m.amelipa || 0)).toLocaleString()}</small></div>
+      <div style="text-align:right;">
+        <div class="debt-amount"><span class="sw">Anadaiwa</span><span class="en">Owing</span>: Ksh ${Number(m.kiasi).toLocaleString()}</div>
+        <div class="debt-actions">
+          <button class="pay-btn" onclick="funguaLipa('${m.id}')"><span class="sw">💰 Lipa</span><span class="en">💰 Pay</span></button>
+          <button class="del-btn" onclick="futaDeni('${m.id}')">🗑️</button>
+        </div>
+      </div>`;
+    list.appendChild(div);
+  });
+  let jumlaYote = madeni.reduce((sum, m) => sum + Number(m.kiasi), 0);
+  totalEl.textContent = 'Ksh ' + jumlaYote.toLocaleString();
+  totalCard.textContent = 'KSH ' + jumlaYote.toLocaleString() + '.00';
+  totalCust.textContent = madeni.length + ' Wateja';
+  const footerDebts = document.querySelector('.debts');
+  if (footerDebts) footerDebts.textContent = jumlaYote.toLocaleString() + '.00';
+  choraMalipo();
+}
+
+function choraMalipo() {
+  paymentsListEl.innerHTML = '';
+  if (malipo.length === 0) { noPaymentEl.style.display = 'block'; } else { noPaymentEl.style.display = 'none'; }
+  [...malipo].reverse().slice(0, 10).forEach(p => {
+    const div = document.createElement('div');
+    div.className = 'payment-row';
+    div.innerHTML = `<span><b>${p.jina}</b><br><small>${p.tarehe} - ${p.bidhaa || ''}</small></span><span style="text-align:right;"><b style="color:#4D7A00;">+ Ksh ${Number(p.kiasi).toLocaleString()}</b><br><small><span class="sw">Baki</span><span class="en">Remaining</span>: Ksh ${Number(p.baki).toLocaleString()}</small></span>`;
+    paymentsListEl.appendChild(div);
+  });
+  let leo = new Date().toLocaleDateString('sw-KE');
+  let malipoLeo = malipo.filter(p => p.tarehe === leo).reduce((s, p) => s + Number(p.kiasi), 0);
+  if (totalPaidEl) totalPaidEl.textContent = 'KSH ' + malipoLeo.toLocaleString() + '.00';
+}
+
+function hifadhiDeni(jina, bidhaa, kiasi, simu, size, pcs, bei) {
+  if (!jina || !kiasi) { alert('Tafadhali andika jina na kiasi'); return false; }
+  madeni.push({ id: Date.now().toString(), jina: jina, bidhaa: bidhaa || 'Bidhaa', size: size || '', pcs: pcs || 0, bei: bei || 0, kiasi: Number(kiasi), amelipa: 0, simu: simu || '', tarehe: new Date().toLocaleDateString('sw-KE') });
+  localStorage.setItem('madeniDuka', JSON.stringify(madeni));
+  choraMadeni();
+  return true;
+}
+
+document.getElementById('saveDebtBtn').addEventListener('click', () => {
+  const jina = document.getElementById('debtName').value.trim();
+  const prodId = document.getElementById('debtProduct').value;
+  const sizeLabel = document.getElementById('debtSize').value;
+  const pcs = Number(document.getElementById('debtPcs').value) || 0;
+  const bei = Number(document.getElementById('debtPrice').value) || 0;
+  const kiasi = Number(document.getElementById('debtAmount').value) || 0;
+  const itemNyingine = document.getElementById('debtItem').value.trim();
+  const simu = document.getElementById('debtPhone').value.trim();
+  if(!jina) return alert('Weka jina la mteja!');
+  if(prodId && sizeLabel){
+    let bidhaa = bidhaaZangu.find(b => String(b.id) === String(prodId));
+    let sizeObj = bidhaa.sizes.find(s => s.label === sizeLabel);
+    if(!pcs || pcs <= 0) return alert('Weka pcs!');
+    if(sizeObj.idadi < pcs) return alert('Stock haitoshi! Zimebaki ' + sizeObj.idadi + ' tu kwa ' + sizeLabel);
+    sizeObj.idadi -= pcs;
+    hifadhiStock();
+    if(hifadhiDeni(jina, bidhaa.jina_sw, kiasi, simu, sizeLabel, pcs, bei)){
+      alert(jina + ' amechukua: ' + bidhaa.jina_sw + ' ' + sizeLabel + ' x' + pcs + ' @' + bei + ' = Ksh ' + kiasi);
+    }
+  } else if(itemNyingine && kiasi){
+    hifadhiDeni(jina, itemNyingine, kiasi, simu, '', pcs || 1, bei || kiasi);
+  } else {
+    return alert('Chagua bidhaa na ukubwa, au andika bidhaa nyingine na kiasi!');
+  }
+  document.getElementById('debtName').value = '';
+  document.getElementById('debtPcs').value = '1';
+  document.getElementById('debtPrice').value = '';
+  document.getElementById('debtAmount').value = '';
+  document.getElementById('debtItem').value = '';
+  document.getElementById('debtPhone').value = '';
+  document.getElementById('debtStockInfo').textContent = '';
+});
+
+function funguaLipa(id) {
+  deniLinalolipwaId = id;
+  const m = madeni.find(x => x.id === id);
+  if (!m) return;
+  document.getElementById('payTitle').textContent = 'Lipa - ' + m.jina;
+  let maelezo = m.bidhaa || '';
+  if(m.size) maelezo += ' ' + m.size;
+  if(m.pcs) maelezo += ' x' + m.pcs;
+  document.getElementById('payInfo').textContent = 'Anadaiwa: Ksh ' + Number(m.kiasi).toLocaleString() + ' • Bidhaa: ' + maelezo;
+  document.getElementById('payAmount').value = '';
+  document.getElementById('payModal').style.display = 'flex';
+  document.getElementById('payAmount').focus();
+}
+
+document.getElementById('confirmPay').addEventListener('click', () => {
+  const kiasiKilicholipwa = Number(document.getElementById('payAmount').value);
+  const m = madeni.find(x => x.id === deniLinalolipwaId);
+  if (!m) return;
+  if (!kiasiKilicholipwa || kiasiKilicholipwa <= 0) { alert('Andika kiasi sahihi'); return; }
+  if (kiasiKilicholipwa > Number(m.kiasi)) { alert('Kiasi ni kikubwa kuliko deni! Deni ni Ksh ' + m.kiasi); return; }
+  let baki = Number(m.kiasi) - kiasiKilicholipwa;
+  malipo.push({ id: Date.now().toString(), jina: m.jina, bidhaa: m.bidhaa + (m.size ? ' '+m.size : ''), kiasi: kiasiKilicholipwa, baki: baki, tarehe: new Date().toLocaleDateString('sw-KE') });
+  localStorage.setItem('malipoDuka', JSON.stringify(malipo));
+  if (baki === 0) {
+    madeni = madeni.filter(x => x.id !== deniLinalolipwaId);
+    alert(m.jina + ' amelipa lote! Deni limeisha ✅');
+  } else {
+    m.kiasi = baki;
+    m.amelipa = Number(m.amelipa || 0) + kiasiKilicholipwa;
+    alert(m.jina + ' amelipa Ksh ' + kiasiKilicholipwa + '. Anabaki na Ksh ' + baki);
+  }
+  localStorage.setItem('madeniDuka', JSON.stringify(madeni));
+  document.getElementById('payModal').style.display = 'none';
+  choraMadeni();
+});
+
+document.querySelector('.close-pay-modal').addEventListener('click', () => { document.getElementById('payModal').style.display = 'none'; });
+
+function futaDeni(id) {
+  if (confirm('Futa deni hili?')) {
+    madeni = madeni.filter(m => m.id !== id);
+    localStorage.setItem('madeniDuka', JSON.stringify(madeni));
+    choraMadeni();
+  }
+}
+
+const modal = document.getElementById('addDebtModal');
+document.getElementById('new-debts').addEventListener('click', () => { modal.style.display = 'flex'; });
+document.querySelector('.close-modal').addEventListener('click', () => { modal.style.display = 'none'; });
+document.getElementById('saveDebt').addEventListener('click', () => {
+  const jina = document.getElementById('debtNameModal').value.trim();
+  const bidhaa = document.getElementById('debtItemModal').value.trim();
+  const kiasi = document.getElementById('debtAmountModal').value;
+  hifadhiDeni(jina, bidhaa, kiasi, '', '', 0, 0);
+  modal.style.display = 'none';
+  document.getElementById('debtNameModal').value = '';
+  document.getElementById('debtItemModal').value = '';
+  document.getElementById('debtAmountModal').value = '';
+});
+
+document.getElementById('searchDebt').addEventListener('input', (e) => { choraMadeni(e.target.value); });
+document.getElementById('only-input').addEventListener('input', (e) => { choraMadeni(e.target.value); });
+
+(function(){
+  var humberger = document.querySelector('.humberg');
+  var side = document.getElementById('sideMenu');
+  if(!humberger || !side) return;
+  function closeSide(){ side.classList.remove('open'); if(humberger) humberger.classList.remove('rotated'); }
+  humberger.addEventListener('click', function(e){ e.stopPropagation(); side.classList.toggle('open'); humberger.classList.toggle('rotated'); });
+  document.addEventListener('click', function(e){ if(side.classList.contains('open') && !side.contains(e.target) && !humberger.contains(e.target)){ closeSide(); } });
+  side.addEventListener('click', function(e){ if(e.target.closest('a')) closeSide(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSide(); });
+})();
+
+const langButtons = document.querySelectorAll('.language-toggle button');
+function setLanguage(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  langButtons.forEach(btn => { btn.classList.toggle('active', btn.dataset.lang === lang); });
+  localStorage.setItem('dukaLang', lang);
+}
+langButtons.forEach(btn => { btn.addEventListener('click', () => setLanguage(btn.dataset.lang)); });
+setLanguage(localStorage.getItem('dukaLang') || 'sw');
+
+document.getElementById('logoutBtn')?.addEventListener('click', (e) => { e.preventDefault(); localStorage.removeItem("ameshalogin"); window.location.href = "login.html"; });
+
+jazaBidhaa();
+choraMadeni();
+</script>
+<script src="notifications.js" defer></script>
+</body>
+</html>

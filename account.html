@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="sw" data-lang="sw">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Duka Langu - Akaunti</title>
+  <link rel="icon" type="image/svg+xml" href="duka-langu-icon-lime.svg">
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    .acc-card { background:#fff; padding:16px; border-radius:14px; display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
+    .acc-card h3 { font-family:Poppins, sans-serif; font-size:16px; }
+    .acc-card p { color:#666; font-size:13px; }
+    .acc-card input { padding:12px; border:1px solid #ddd; border-radius:10px; font-size:15px; width:100%; box-sizing:border-box; font-family:Inter, sans-serif; }
+    .save-acc { background:#B6FF00; border:none; padding:12px; border-radius:10px; font-weight:800; cursor:pointer; font-family:Inter, sans-serif; }
+    .profile-top { background:#0E4A5A; color:#fff; padding:20px; border-radius:14px; text-align:center; margin-bottom:14px; }
+    .profile-top .avatar { width:70px; height:70px; background:#B6FF00; color:#0E4A5A; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:32px; font-weight:800; margin:0 auto 10px auto; font-family:Poppins, sans-serif; }
+    .logout-big { background:#ffe1e1; border:2px solid #9B1C0F; color:#9B1C0F; padding:12px; border-radius:10px; font-weight:800; cursor:pointer; width:100%; font-family:Inter, sans-serif; }
+    .pass-wrap { position:relative; width:100%; }
+    .pass-wrap input { padding-right:44px; }
+    .eye-btn { position:absolute; right:8px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; padding:6px; display:flex; align-items:center; justify-content:center; }
+    .bell-box{ position: relative; }
+.bell-count{
+  position: absolute; top: -5px; right: -2px;
+  background: red; color: white;
+  font-size: 0.65rem; padding: 2px 6px;
+  border-radius: 50%; display: none;
+}
+.notif-panel{
+  display: none; position: absolute; right: 0; top: 40px;
+  width: 280px; background: white; border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  z-index: 100; padding: 12px; color: #333;
+}
+.notif-panel.open{ display: block; }
+
+/* MADENI - NYEKUNDU */
+.notif-deni{
+  background: #ffe5e5;
+  border-left: 5px solid #ff2d2d;
+  padding: 10px; border-radius: 8px;
+  margin-bottom: 8px; font-size: 0.85rem;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="duka-logo-holder">
+      <div class="duka-logo" aria-hidden="true"><svg class="logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="30 20 320 320" aria-hidden="true" focusable="false">
+  <rect x="40" y="30" width="300" height="300" rx="60" fill="#1F3D36"/>
+  <g transform="translate(190 180) scale(1.1) translate(-190 -168)">
+    <rect x="70" y="66" width="240" height="14" rx="4" fill="#B6FF00"/>
+    <rect x="80" y="80" width="44" height="50" fill="#E8743B"/>
+    <rect x="124" y="80" width="44" height="50" fill="#F6E7C8"/>
+    <rect x="168" y="80" width="44" height="50" fill="#E8743B"/>
+    <rect x="212" y="80" width="44" height="50" fill="#F6E7C8"/>
+    <rect x="256" y="80" width="44" height="50" fill="#E8743B"/>
+    <circle cx="102" cy="130" r="22" fill="#E8743B"/>
+    <circle cx="146" cy="130" r="22" fill="#F6E7C8"/>
+    <circle cx="190" cy="130" r="22" fill="#E8743B"/>
+    <circle cx="234" cy="130" r="22" fill="#F6E7C8"/>
+    <circle cx="278" cy="130" r="22" fill="#E8743B"/>
+    <rect x="80" y="182" width="50" height="64" rx="4" fill="#2C5A4F"/>
+    <path d="M105 190 L121 207 L105 224 L89 207 Z" fill="#B6FF00"/>
+    <path d="M105 199 L113 207 L105 215 L97 207 Z" fill="#E8743B"/>
+    <path d="M105 230 L111 236 L105 242 L99 236 Z" fill="#F6E7C8"/>
+    <path d="M150 180 H190 A45 45 0 0 1 190 270 H150 Z" fill="#B6FF00"/>
+    <circle cx="204" cy="225" r="5" fill="#1F3D36"/>
+    <path d="M250 180 H264 V256 H300 V270 H250 Z" fill="#F6E7C8"/>
+    <line x1="70" y1="270" x2="310" y2="270" stroke="#F6E7C8" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg></div>
+      <span class="logo-identifier" id="shopNameHeader"><span>Duka Langu</span></span>
+    </div>
+    <div class="second-holder">
+      <div class="language-toggle">
+        <button type="button" class="btn" data-lang="en">ENG</button>
+        <button type="button" class="btn active" data-lang="sw">KISW</button>
+      </div>
+
+
+     <div class="bell-box" style="position: relative;">
+  <button type="button" class="notification-bell" id="bellBtn" aria-label="Notifications">
+    <i class="ri-notification-3-line"></i>
+    <span class="bell-count" id="bellCount">0</span>
+  </button>
+
+  <div class="notif-panel" id="notifPanel">
+    <h3>Notifications</h3>
+    <div id="notifList"></div>
+  </div>
+     </div>
+
+
+      
+      <button type="button" class="humberg" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </header>
+
+  <nav class="side-menu" id="sideMenu">
+    <form class="search-box">
+      <i class="ri-search-line search-icon"></i>
+      <input id="only-input" class="firstInput" type="text" placeholder="Tafuta.." data-ph-sw="Tafuta.." data-ph-en="Search..">
+    </form>
+    <a href="index.html"><i class="ri-home-4-line nav-icon"></i> <span class="sw">Nyumbani</span><span class="en">Home</span></a>
+    <a href="products.html"><i class="ri-store-2-line nav-icon"></i> <span class="sw">Bidhaa</span><span class="en">Products</span></a>
+    <a href="index.html"><i class="ri-line-chart-line nav-icon"></i> <span class="sw">Mauzo</span><span class="en">Sales</span></a>
+    <a href="debts.html"><i class="ri-hand-coin-line nav-icon"></i> <span class="sw">Madeni</span><span class="en">Debts</span></a>
+    <a href="payments.html"><i class="ri-wallet-3-line nav-icon"></i> <span class="sw">Malipo</span><span class="en">Payments</span></a>
+    <a href="settings.html"><i class="ri-settings-3-line nav-icon"></i> <span class="sw">Mipangilio</span><span class="en">Settings</span></a>
+    <a href="account.html"><i class="ri-user-fill nav-icon"></i> <span class="sw">Akaunti</span><span class="en">Account</span></a>
+    <a href="#" id="logoutBtn"><i class="ri-logout-box-line nav-icon"></i><span class="sw">Toka</span><span class="en">Logout</span></a>
+    <button type="button" id="voice" class="voice-input"><i class="ri-mic-fill calendar"></i><span class="sw">Sikiliza</span><span class="en">Listen</span></button>
+  </nav>
+
+  <main class="content-holder">
+    <section class="timer-holder">
+      <h1><span class="sw">Akaunti Yangu</span><span class="en">My Account</span></h1>
+    </section>
+
+    <div class="profile-top">
+      <div class="avatar" id="avatarLetter">D</div>
+      <h2 id="profileName" style="font-family:Poppins;">Muuza Duka</h2>
+      <p id="profileShop" style="color:#B6FF00; font-weight:700;">Duka Langu</p>
+      <p id="profilePhone" style="color:#ccc; font-size:14px;">0712345678</p>
+    </div>
+
+    <div class="acc-card">
+      <h3>👤 <span class="sw">Taarifa Zangu</span><span class="en">My Info</span></h3>
+      <input id="userName" placeholder="Jina lako / Your name e.g Juma">
+      <input id="userPhone" placeholder="Namba ya simu / Phone e.g 0712345678">
+      <input id="userShop" placeholder="Jina la duka / Shop name">
+      <button class="save-acc" id="saveInfo"><span class="sw">Hifadhi Taarifa</span><span class="en">Save Info</span></button>
+    </div>
+
+    <div class="acc-card">
+      <h3>🔒 <span class="sw">Badilisha Password</span><span class="en">Change Password</span></h3>
+      <p><span class="sw">Password ya sasa inayotumika kuingia.</span><span class="en">Current password used to login.</span></p>
+      <div class="pass-wrap">
+        <input id="oldPass" type="password" placeholder="Password ya zamani / Old password">
+        <button type="button" class="eye-btn" data-target="oldPass" aria-label="Onyesha password"></button>
+      </div>
+      <div class="pass-wrap">
+        <input id="newPass" type="password" placeholder="Password mpya / New password">
+        <button type="button" class="eye-btn" data-target="newPass" aria-label="Onyesha password"></button>
+      </div>
+      <div class="pass-wrap">
+        <input id="newPass2" type="password" placeholder="Rudia password mpya / Repeat new password">
+        <button type="button" class="eye-btn" data-target="newPass2" aria-label="Onyesha password"></button>
+      </div>
+      <button class="save-acc" id="savePass"><span class="sw">Badilisha Password</span><span class="en">Change Password</span></button>
+    </div>
+
+    <div class="acc-card">
+      <h3>📊 <span class="sw">Muhtasari Wangu</span><span class="en">My Summary</span></h3>
+      <p id="summaryText">-</p>
+    </div>
+
+    <button class="logout-big" id="logoutBig">🚪 <span class="sw">Toka Kwenye Akaunti</span><span class="en">Logout</span></button>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-buttons">
+      <button type="button" class="fot-btn" onclick="window.location.href='index.html'"><span class="sw">Nyumbani</span><span class="en">Home</span></button>
+      <button type="button" class="fot-btn" onclick="window.location.href='debts.html'"><span class="sw">Madeni</span><span class="en">Debts</span></button>
+      <button type="button" class="fot-btn" onclick="window.location.href='payments.html'"><span class="sw">Malipo</span><span class="en">Payments</span></button>
+    </div>
+    <div class="footer-dashboard"><span class="sw">Akaunti</span><span class="en">Account</span></div>
+  </footer>
+
+<script>
+if (localStorage.getItem("ameshalogin") !== "ndio") { window.location.href = "login.html"; }
+
+// === JICHO - SVG YAKO KUTOKA LOGIN ===
+const eyeOpen = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a8a9e" stroke-width="2" aria-hidden="true" focusable="false"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const eyeClosed = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a8a9e" stroke-width="2" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M2 12s3.5-7 10-7c1.5 0 2.8.4 4 1"/><path d="M22 12s-3.5 7-10 7c-1.5 0-2.8-.4-4-1"/><circle cx="12" cy="12" r="3"/></svg>`;
+
+const userNameEl = document.getElementById('userName');
+const userPhoneEl = document.getElementById('userPhone');
+const userShopEl = document.getElementById('userShop');
+
+userNameEl.value = localStorage.getItem('dukaUser') || '';
+userPhoneEl.value = localStorage.getItem('dukaPhone') || '';
+userShopEl.value = localStorage.getItem('dukaJina') || 'Duka Langu';
+updateProfile();
+
+function updateProfile() {
+  const jina = localStorage.getItem('dukaUser') || 'Muuza Duka';
+  const duka = localStorage.getItem('dukaJina') || 'Duka Langu';
+  const simu = localStorage.getItem('dukaPhone') || '0712345678';
+  document.getElementById('profileName').textContent = jina;
+  document.getElementById('profileShop').textContent = duka;
+  document.getElementById('profilePhone').textContent = simu;
+  document.getElementById('avatarLetter').textContent = jina.charAt(0).toUpperCase();
+  document.getElementById('shopNameHeader').innerHTML = '<span>' + duka + '</span>';
+  let madeni = JSON.parse(localStorage.getItem('madeniDuka') || '[]');
+  let malipo = JSON.parse(localStorage.getItem('malipoDuka') || '[]');
+  let faida = parseFloat(localStorage.getItem('dukaProfit') || 0);
+  let jumlaMadeni = madeni.reduce((s, m) => s + Number(m.kiasi), 0);
+  let jumlaMalipo = malipo.reduce((s, p) => s + Number(p.kiasi), 0);
+  document.getElementById('summaryText').innerHTML = 'Madeni hai: <b>Ksh ' + jumlaMadeni.toLocaleString() + '</b> • Malipo yote: <b>Ksh ' + jumlaMalipo.toLocaleString() + '</b> • Faida: <b>Ksh ' + faida.toLocaleString() + '</b>';
+}
+
+document.getElementById('saveInfo').addEventListener('click', () => {
+  const jina = userNameEl.value.trim();
+  const simu = userPhoneEl.value.trim();
+  const duka = userShopEl.value.trim();
+  if (!jina) return alert('Andika jina lako!');
+  localStorage.setItem('dukaUser', jina);
+  localStorage.setItem('dukaPhone', simu);
+  if (duka) localStorage.setItem('dukaJina', duka);
+  updateProfile();
+  alert('Taarifa zimehifadhiwa: ' + jina + '. Login page nayo imebadilika!');
+});
+
+document.getElementById('savePass').addEventListener('click', () => {
+  const oldPass = document.getElementById('oldPass').value;
+  const newPass = document.getElementById('newPass').value;
+  const newPass2 = document.getElementById('newPass2').value;
+  const savedPass = localStorage.getItem('dukaPassword') || '';
+  if (savedPass && oldPass !== savedPass) return alert('Password ya zamani si sahihi!');
+  if (!newPass || newPass.length < 4) return alert('Password mpya lazima iwe angalau herufi 4!');
+  if (newPass !== newPass2) return alert('Password mbili hazifanani!');
+  localStorage.setItem('dukaPassword', newPass);
+  document.getElementById('oldPass').value = '';
+  document.getElementById('newPass').value = '';
+  document.getElementById('newPass2').value = '';
+  alert('Password imebadilishwa! Tumia hii mpya kuingia kesho.');
+});
+
+function logout() {
+  localStorage.removeItem("ameshalogin");
+  window.location.href = "login.html";
+}
+document.getElementById('logoutBtn')?.addEventListener('click', (e) => { e.preventDefault(); logout(); });
+document.getElementById('logoutBig')?.addEventListener('click', logout);
+
+// === JICHO - Tumia SVG yako ===
+document.querySelectorAll('.eye-btn').forEach(btn => {
+  btn.innerHTML = eyeOpen; // Mwanzoni password imefichwa, onyesha jicho lililofunguka
+  btn.addEventListener('click', () => {
+    const input = document.getElementById(btn.dataset.target);
+    if (!input) return;
+    if (input.type === 'password') {
+      input.type = 'text';
+      btn.innerHTML = eyeClosed;
+    } else {
+      input.type = 'password';
+      btn.innerHTML = eyeOpen;
+    }
+  });
+});
+
+(function(){
+  var humberger = document.querySelector('.humberg');
+  var side = document.getElementById('sideMenu');
+  if(!humberger || !side) return;
+  function closeSide(){ side.classList.remove('open'); if(humberger) humberger.classList.remove('rotated'); }
+  humberger.addEventListener('click', function(e){ e.stopPropagation(); side.classList.toggle('open'); humberger.classList.toggle('rotated'); });
+  document.addEventListener('click', function(e){ if(side.classList.contains('open') && !side.contains(e.target) && !humberger.contains(e.target)){ closeSide(); } });
+  side.addEventListener('click', function(e){ if(e.target.closest('a')) closeSide(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeSide(); });
+})();
+
+const langButtons = document.querySelectorAll('.language-toggle button');
+function setLanguage(lang) {
+  document.documentElement.setAttribute('data-lang', lang);
+  langButtons.forEach(btn => { btn.classList.toggle('active', btn.dataset.lang === lang); });
+  localStorage.setItem('dukaLang', lang);
+}
+langButtons.forEach(btn => { btn.addEventListener('click', () => setLanguage(btn.dataset.lang)); });
+setLanguage(localStorage.getItem('dukaLang') || 'sw');
+</script>
+<script src="notifications.js" defer></script>
+</body>
+</html>
