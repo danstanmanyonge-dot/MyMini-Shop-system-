@@ -46,12 +46,11 @@ html[data-lang="en"] .sw{ display: none; }
 /* === HEADER === */
 header{
   display: grid;
-  grid-template-columns: 28px 30px 60px 70px;
-  justify-content: space-between;
+  grid-template-columns: 30% 20% 15% 40%;
   align-items: center;
   background: var(--teal);
   padding: 8px 10px;
-  gap: 3px; /* FIXED HEADER - ilikuwa 8px */
+  gap: 6px; /* FIXED HEADER - ilikuwa 8px */
   min-height: 60px;
   font-family: var(--font-heading);
   font-size: var(--font-size-large);
