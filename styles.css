@@ -434,7 +434,7 @@ button:focus-visible,
   .products-grid{ grid-template-columns: repeat(3, 1fr); }
   .humberg{ display: none; }
   .side-menu{ right: auto; left: 0; top: 0; transform: none; width: 240px; height: 100vh; padding-top: 80px; }
-  header{ display: grid; gap: 20%; left: 240px; position: static; min-height: 64px; }
+  header{  left: 240px; position: static; min-height: 64px; }
   .footer{ left: 240px; }
   .copy-wright{ display: block; }
   .price-card{ width: 300px; }
