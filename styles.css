@@ -45,8 +45,8 @@ html[data-lang="en"] .sw{ display: none; }
 
 /* === HEADER === */
 header{
-  display: flex;
-  flex-wrap: nowrap;
+  display: grid;
+  grid-template-columns: 28px 30px 60px 70px;
   justify-content: space-between;
   align-items: center;
   background: var(--teal);
